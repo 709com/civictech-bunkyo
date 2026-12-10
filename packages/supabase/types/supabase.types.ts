@@ -3183,6 +3183,87 @@ export type Database = {
           },
         ]
       }
+      question_themes: {
+        Row: {
+          created_at: string
+          description: string | null
+          display_order: number
+          id: string
+          name: string
+          publish_status: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          name: string
+          publish_status?: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          name?: string
+          publish_status?: string
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      question_topic_themes: {
+        Row: {
+          created_at: string
+          general_question_id: string
+          id: string
+          publish_status: string
+          theme_id: string
+          topic_index: number
+          topic_title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          general_question_id: string
+          id?: string
+          publish_status?: string
+          theme_id: string
+          topic_index: number
+          topic_title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          general_question_id?: string
+          id?: string
+          publish_status?: string
+          theme_id?: string
+          topic_index?: number
+          topic_title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_topic_themes_general_question_id_fkey"
+            columns: ["general_question_id"]
+            isOneToOne: false
+            referencedRelation: "general_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "question_topic_themes_theme_id_fkey"
+            columns: ["theme_id"]
+            isOneToOne: false
+            referencedRelation: "question_themes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       report_reactions: {
         Row: {
           created_at: string
