@@ -3130,6 +3130,59 @@ export type Database = {
           },
         ]
       }
+      question_followups: {
+        Row: {
+          checked_on: string
+          created_at: string
+          evidence_title: string
+          evidence_url: string
+          general_question_id: string
+          id: string
+          occurred_on: string | null
+          publish_status: string
+          status: string
+          topic_index: number
+          topic_title: string
+          updated_at: string
+        }
+        Insert: {
+          checked_on: string
+          created_at?: string
+          evidence_title: string
+          evidence_url: string
+          general_question_id: string
+          id?: string
+          occurred_on?: string | null
+          publish_status?: string
+          status: string
+          topic_index: number
+          topic_title: string
+          updated_at?: string
+        }
+        Update: {
+          checked_on?: string
+          created_at?: string
+          evidence_title?: string
+          evidence_url?: string
+          general_question_id?: string
+          id?: string
+          occurred_on?: string | null
+          publish_status?: string
+          status?: string
+          topic_index?: number
+          topic_title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_followups_general_question_id_fkey"
+            columns: ["general_question_id"]
+            isOneToOne: false
+            referencedRelation: "general_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       report_reactions: {
         Row: {
           created_at: string
