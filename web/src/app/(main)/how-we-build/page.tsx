@@ -127,6 +127,11 @@ export default function HowWeBuildPage() {
             </LegalParagraph>
           </>
         )}
+        {siteConfig.features.showQuestionThemes && (
+          <LegalParagraph>
+            「テーマ別の歩み」では、一般質問の論点を、テーマごとに、定例会の古い順・登壇した順に並べています。テーマは、運営者が論点の内容を確かめて付けたもので、キーワードなどによる自動の分類ではありません（1つの論点に付けるテーマは2つまで）。付ける作業は、新しい定例会から、定例会ごとにまとめて行うため、掲載している論点がすべてではありません。議員ごとの件数・割合・順位は出していません。
+          </LegalParagraph>
+        )}
       </section>
 
       <section className="space-y-4">

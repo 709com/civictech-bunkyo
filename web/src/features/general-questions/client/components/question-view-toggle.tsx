@@ -79,12 +79,15 @@ interface QuestionViewToggleProps {
   rawText: string;
   /** 論点ごとの「その後」の記録。渡さなければ欄を出さない（QuestionChatView と同じ） */
   followupsByTopic?: Record<number, QuestionFollowup[]>;
+  /** 論点ごとに付いているテーマ（QuestionChatView と同じ） */
+  themesByTopic?: Record<number, { slug: string; name: string }[]>;
 }
 
 export function QuestionViewToggle({
   topics,
   rawText,
   followupsByTopic,
+  themesByTopic,
 }: QuestionViewToggleProps) {
   // 「論点ごと」＝論点の見出しと、答弁の該当部分（今は会議録の原文の抜き出し）。
   // 「全文」＝この一般質問の発言を、会議録の順にすべて並べたもの
@@ -122,6 +125,7 @@ export function QuestionViewToggle({
           <QuestionChatView
             topics={topics}
             followupsByTopic={followupsByTopic}
+            themesByTopic={themesByTopic}
           />
         </>
       ) : (

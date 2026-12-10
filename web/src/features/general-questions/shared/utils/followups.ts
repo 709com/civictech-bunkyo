@@ -5,6 +5,7 @@ import type {
   QuestionFollowup,
 } from "../types";
 import { groupBySpeakingDay, type SpeakingDayGroup } from "./speaking-order";
+import { isTopicSnapshotCurrent } from "./topic-snapshot";
 
 /**
  * 一般質問の「その後」の記録（質問の追跡帳）の決まり。
@@ -93,9 +94,7 @@ export function groupFollowupsByTopic(
 ): Record<number, QuestionFollowup[]> {
   const grouped: Record<number, QuestionFollowup[]> = {};
   for (const f of followups) {
-    const topic = topics[f.topic_index];
-    if (!topic) continue;
-    if ((topic.title ?? "").trim() !== f.topic_title.trim()) continue;
+    if (!isTopicSnapshotCurrent(topics, f)) continue;
     if (!isFollowupStatus(f.status)) continue;
     if (!isSafeEvidenceUrl(f.evidence_url)) continue;
     const list = grouped[f.topic_index] ?? [];

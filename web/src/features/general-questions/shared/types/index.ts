@@ -61,3 +61,23 @@ export type QuestionFollowup = {
   /** 人が資料を確かめた日（YYYY-MM-DD） */
   checked_on: string;
 };
+
+/** 一般質問のテーマ（人が決める。公開側で使う列だけ） */
+export type QuestionTheme = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  display_order: number;
+};
+
+/** 論点とテーマの結び付け（公開側で使う列だけ） */
+export type QuestionTopicThemeLink = {
+  id: string;
+  theme_id: string;
+  general_question_id: string;
+  /** 論点の位置（topics の何番目か。先頭が0） */
+  topic_index: number;
+  /** 付けたときの論点の見出しの写し */
+  topic_title: string;
+};

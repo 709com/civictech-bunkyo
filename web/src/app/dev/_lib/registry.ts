@@ -53,6 +53,11 @@ export const previewRegistry: PreviewGroup[] = [
         label: "その後の記録（追跡帳）",
         description: "論点ごとの「その後の記録」の欄と、定例会ごとの一覧",
       },
+      {
+        path: "/dev/features/general-questions/themes",
+        label: "テーマ別の歩み",
+        description: "テーマの一覧と、テーマごとの年表",
+      },
     ],
   },
   {

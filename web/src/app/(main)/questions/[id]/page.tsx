@@ -11,8 +11,13 @@ import { FollowupNotice } from "@/features/general-questions/server/components/f
 import { RawTranscriptView } from "@/features/general-questions/server/components/raw-transcript-view";
 import { SourceTypeBadge } from "@/features/general-questions/server/components/source-type-badge";
 import { getFollowupsByQuestionIds } from "@/features/general-questions/server/loaders/get-followups-by-question-ids";
+import {
+  getQuestionThemes,
+  getThemeLinksByQuestionIds,
+} from "@/features/general-questions/server/loaders/get-question-themes";
 import { getGeneralQuestionById } from "@/features/general-questions/server/loaders/get-general-question-by-id";
 import { groupFollowupsByTopic } from "@/features/general-questions/shared/utils/followups";
+import { groupThemesByTopic } from "@/features/general-questions/shared/utils/themes";
 import { getOfficialMinutesLink } from "@/features/general-questions/shared/utils/official-minutes-link";
 
 type Props = {
@@ -58,6 +63,15 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
     ? groupFollowupsByTopic(
         question.topics,
         await getFollowupsByQuestionIds([question.id])
+      )
+    : undefined;
+
+  // 論点に付いているテーマ。切り替え（features.showQuestionThemes）が false のあいだは何も出さない
+  const themesByTopic = siteConfig.features.showQuestionThemes
+    ? groupThemesByTopic(
+        question.topics,
+        await getThemeLinksByQuestionIds([question.id]),
+        await getQuestionThemes()
       )
     : undefined;
 
@@ -115,6 +129,7 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
           topics={question.topics}
           rawText={question.raw_text}
           followupsByTopic={followupsByTopic}
+          themesByTopic={themesByTopic}
         />
       ) : question.raw_text ? (
         <RawTranscriptView rawText={question.raw_text} />
@@ -122,6 +137,7 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
         <QuestionChatView
           topics={question.topics}
           followupsByTopic={followupsByTopic}
+          themesByTopic={themesByTopic}
         />
       )}
 

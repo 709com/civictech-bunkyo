@@ -145,5 +145,14 @@ export const siteConfig = {
      * 決まりは web/src/features/general-questions/shared/utils/followups.ts。
      */
     showQuestionFollowups: true as boolean,
+    /**
+     * 一般質問の「テーマ別の歩み」を出すか（2026-12-10 運営者の判断：作る）。
+     * true のあいだは、テーマの一覧（/themes）とテーマごとの年表（/themes/[名前]）が開け、
+     * 各質問のページの論点に、付いているテーマへのリンクが出る。
+     * 公開中のテーマが1つも無ければ、トップページの入口は出ない。
+     * false にすると、どれも出ず、データベースも見に行かない（ページは存在しない扱い）。
+     * 決まりは web/src/features/general-questions/shared/utils/themes.ts。
+     */
+    showQuestionThemes: true as boolean,
   },
 } as const;
