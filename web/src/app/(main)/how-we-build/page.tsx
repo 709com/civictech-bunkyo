@@ -8,6 +8,13 @@ import {
   LegalSectionTitle,
 } from "@/components/layouts/legal-page-layout";
 import { siteConfig } from "@/config/site.config";
+import {
+  FOLLOWUP_STATUS_DESCRIPTIONS,
+  FOLLOWUP_STATUS_LABELS,
+  FOLLOWUP_STATUSES,
+  UNCONFIRMED_DESCRIPTION,
+  UNCONFIRMED_LABEL,
+} from "@/features/general-questions/shared/utils/followups";
 
 export const metadata: Metadata = {
   title: `このサイトの作り方 | ${siteConfig.siteName}`,
@@ -101,6 +108,25 @@ export default function HowWeBuildPage() {
         <LegalParagraph>
           一般質問は、定例会ごとに日付順・登壇した順に並べています。掲載順・表示順は、支持や評価を示すものではありません。同じ議員の発言だけを集めた議員別のページは作っていません。
         </LegalParagraph>
+        {siteConfig.features.showQuestionFollowups && (
+          <>
+            <LegalParagraph>
+              一般質問で取り上げられた論点ごとに、「その後の記録」を載せています。区の公表資料（予算書・計画・区報・会議録など）を人が確かめ、確かめられた事実だけを、資料へのリンクと確かめた日を添えて載せます。状態の言葉は次の5つです。
+            </LegalParagraph>
+            <LegalList
+              items={[
+                ...FOLLOWUP_STATUSES.map(
+                  (status) =>
+                    `${FOLLOWUP_STATUS_LABELS[status]}：${FOLLOWUP_STATUS_DESCRIPTIONS[status]}`
+                ),
+                `${UNCONFIRMED_LABEL}：${UNCONFIRMED_DESCRIPTION}`,
+              ]}
+            />
+            <LegalParagraph>
+              「その後の記録」は、質問と区の動きの因果関係や、質問・答弁の評価を示すものではありません。議員ごとの件数・割合・順位は出していません。調べる作業は、新しい定例会から、定例会ごとにまとめて行います。
+            </LegalParagraph>
+          </>
+        )}
       </section>
 
       <section className="space-y-4">

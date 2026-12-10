@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layouts/container";
@@ -60,6 +60,17 @@ export default async function SessionQuestionsPage({ params }: Props) {
           本会議で行われた一般質問を、日付順・登壇した順に掲載しています。見出しや本文は会議録から機械的に抜き出したものです。
         </p>
         <ListOrderNotice />
+        {siteConfig.features.showQuestionFollowups && (
+          <p className="mt-3">
+            <Link
+              href={`/sessions/${session.slug ?? session_slug}/followups`}
+              className="inline-flex items-center gap-1 text-sm text-primary-accent hover:underline"
+            >
+              この定例会の「その後の記録」を見る
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </p>
+        )}
       </div>
       <SessionQuestionList questions={questions} />
       <SessionSwitcher

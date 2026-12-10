@@ -4,12 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layouts/container";
 import { siteConfig } from "@/config/site.config";
-import { RawTranscriptView } from "@/features/general-questions/server/components/raw-transcript-view";
-import { SourceTypeBadge } from "@/features/general-questions/server/components/source-type-badge";
+import { getCouncilSessionById } from "@/features/council-sessions/server/loaders/get-council-session-by-id";
 import { QuestionChatView } from "@/features/general-questions/client/components/question-chat-view";
 import { QuestionViewToggle } from "@/features/general-questions/client/components/question-view-toggle";
+import { FollowupNotice } from "@/features/general-questions/server/components/followup-notice";
+import { RawTranscriptView } from "@/features/general-questions/server/components/raw-transcript-view";
+import { SourceTypeBadge } from "@/features/general-questions/server/components/source-type-badge";
+import { getFollowupsByQuestionIds } from "@/features/general-questions/server/loaders/get-followups-by-question-ids";
 import { getGeneralQuestionById } from "@/features/general-questions/server/loaders/get-general-question-by-id";
-import { getCouncilSessionById } from "@/features/council-sessions/server/loaders/get-council-session-by-id";
+import { groupFollowupsByTopic } from "@/features/general-questions/shared/utils/followups";
 import { getOfficialMinutesLink } from "@/features/general-questions/shared/utils/official-minutes-link";
 
 type Props = {
@@ -49,6 +52,14 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
   if (!question) {
     notFound();
   }
+
+  // 「その後」の記録。切り替え（features.showQuestionFollowups）が false のあいだは欄そのものを出さない
+  const followupsByTopic = siteConfig.features.showQuestionFollowups
+    ? groupFollowupsByTopic(
+        question.topics,
+        await getFollowupsByQuestionIds([question.id])
+      )
+    : undefined;
 
   const backHref = session
     ? `/sessions/${session.slug}/questions`
@@ -93,15 +104,25 @@ export default async function GeneralQuestionDetailPage({ params }: Props) {
         </p>
       )}
 
+      {followupsByTopic && question.topics.length > 0 && (
+        <div className="mb-6">
+          <FollowupNotice />
+        </div>
+      )}
+
       {question.raw_text && question.topics.length > 0 ? (
         <QuestionViewToggle
           topics={question.topics}
           rawText={question.raw_text}
+          followupsByTopic={followupsByTopic}
         />
       ) : question.raw_text ? (
         <RawTranscriptView rawText={question.raw_text} />
       ) : (
-        <QuestionChatView topics={question.topics} />
+        <QuestionChatView
+          topics={question.topics}
+          followupsByTopic={followupsByTopic}
+        />
       )}
 
       {/* 原典の URL が用意できるまでは、会議録検索システムのトップへの仮のリンクにする */}

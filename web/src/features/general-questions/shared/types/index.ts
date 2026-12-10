@@ -38,3 +38,26 @@ export type SessionWithQuestions = {
   slug: string;
   start_date: string;
 };
+
+/**
+ * 「その後」の状態。評価ではなく、起きた事実だけを表す。
+ * データベースの決まり（check 制約）と同じ4つ。「未確認」は値として持たない（記録が無い論点＝未確認）。
+ */
+export type FollowupStatus = "answer_only" | "in_plan" | "budgeted" | "started";
+
+/** 一般質問の論点ごとの「その後」の記録（公開側で使う列だけ） */
+export type QuestionFollowup = {
+  id: string;
+  general_question_id: string;
+  /** 論点の位置（topics の何番目か。先頭が0） */
+  topic_index: number;
+  /** 記録したときの論点の見出しの写し */
+  topic_title: string;
+  status: string;
+  /** その出来事が起きた日（YYYY-MM-DD）。分からなければ null */
+  occurred_on: string | null;
+  evidence_title: string;
+  evidence_url: string;
+  /** 人が資料を確かめた日（YYYY-MM-DD） */
+  checked_on: string;
+};

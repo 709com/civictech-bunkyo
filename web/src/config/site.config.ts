@@ -136,5 +136,14 @@ export const siteConfig = {
      * 部品は web/src/features/general-questions/server/components/source-type-badge.tsx。
      */
     showSourceTypeBadge: false as boolean,
+    /**
+     * 一般質問の「その後」の記録（質問の追跡帳）を出すか（2026-12-10 運営者の判断：作る）。
+     * true のあいだは、各質問のページの論点ごとに「その後の記録」の欄が出て、
+     * 定例会ごとの一覧（/sessions/[会期]/followups）が開ける。記録の無い論点は「未確認」と出る。
+     * false にすると、欄も一覧も出ず、データベースも見に行かない
+     * （一覧のページは、存在しないページと同じ扱いになる）。
+     * 決まりは web/src/features/general-questions/shared/utils/followups.ts。
+     */
+    showQuestionFollowups: true as boolean,
   },
 } as const;

@@ -2,7 +2,10 @@
 
 import { Fragment, useState } from "react";
 import { Button } from "@/components/ui/button";
-import type { GeneralQuestionTopic } from "../../shared/types";
+import type {
+  GeneralQuestionTopic,
+  QuestionFollowup,
+} from "../../shared/types";
 import { QuestionChatView } from "./question-chat-view";
 
 type SpeakerTurn = { speaker: string; text: string };
@@ -74,11 +77,14 @@ function RawTranscriptContent({ rawText }: { rawText: string }) {
 interface QuestionViewToggleProps {
   topics: GeneralQuestionTopic[];
   rawText: string;
+  /** 論点ごとの「その後」の記録。渡さなければ欄を出さない（QuestionChatView と同じ） */
+  followupsByTopic?: Record<number, QuestionFollowup[]>;
 }
 
 export function QuestionViewToggle({
   topics,
   rawText,
+  followupsByTopic,
 }: QuestionViewToggleProps) {
   // 「論点ごと」＝論点の見出しと、答弁の該当部分（今は会議録の原文の抜き出し）。
   // 「全文」＝この一般質問の発言を、会議録の順にすべて並べたもの
@@ -113,7 +119,10 @@ export function QuestionViewToggle({
               論点ごとに、答弁の該当部分を会議録から抜き出して載せています。質問の内容は「全文」でご覧ください。
             </p>
           )}
-          <QuestionChatView topics={topics} />
+          <QuestionChatView
+            topics={topics}
+            followupsByTopic={followupsByTopic}
+          />
         </>
       ) : (
         <RawTranscriptContent rawText={rawText} />
