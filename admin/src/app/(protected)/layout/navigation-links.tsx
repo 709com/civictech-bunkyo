@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 const navigationLinks = [
   { href: "/general-question-search", label: "一般質問の検索" },
+  { href: "/question-followups", label: "その後の記録" },
   { href: "/bills", label: "議案管理" },
   { href: "/council-sessions", label: "定例会管理" },
   { href: "/tags", label: "タグ管理" },
