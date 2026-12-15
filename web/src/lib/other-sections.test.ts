@@ -27,6 +27,8 @@ describe("isOtherSectionPath", () => {
     "/sessions",
     "/sessions/r8-02/bills",
     "/sessions/r8-02/other-bills",
+    "/sessions/r8-02/followups/abc",
+    "/sessions/r8-02/followupsx",
   ])("会期の議案のページ %s は true", (path) => {
     expect(isOtherSectionPath(path)).toBe(true);
   });
@@ -37,6 +39,8 @@ describe("isOtherSectionPath", () => {
     "/questions/abc",
     "/sessions/r8-02/questions",
     "/sessions/r8-02/questions/",
+    "/sessions/r8-02/followups",
+    "/sessions/r8-02/followups/",
     "/about",
     "/faq",
     "/terms",
