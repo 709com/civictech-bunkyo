@@ -48,6 +48,16 @@ export const previewRegistry: PreviewGroup[] = [
         label: "概観ビュー（案）",
         description: "テーマタグで絞り込み、全議員の質問を俯瞰",
       },
+      {
+        path: "/dev/features/general-questions/followups",
+        label: "その後の記録（追跡帳）",
+        description: "論点ごとの「その後の記録」の欄と、定例会ごとの一覧",
+      },
+      {
+        path: "/dev/features/general-questions/themes",
+        label: "テーマ別の歩み",
+        description: "テーマの一覧と、テーマごとの年表",
+      },
     ],
   },
   {

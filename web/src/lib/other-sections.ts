@@ -17,8 +17,11 @@ const OTHER_SECTION_PATH_PREFIXES = [
   "/assembly", // 議会（定例会・議案の案内）
 ] as const;
 
-/** 一般質問の一覧（/sessions/[会期]/questions）だけは公開する */
-const SESSION_QUESTIONS_PATH = /^\/sessions\/[^/]+\/questions\/?$/;
+/**
+ * 一般質問の一覧（/sessions/[会期]/questions）と、
+ * 「その後の記録」の一覧（/sessions/[会期]/followups）だけは公開する
+ */
+const SESSION_QUESTIONS_PATH = /^\/sessions\/[^/]+\/(questions|followups)\/?$/;
 
 /** そのページが「一般質問以外の機能」のページか */
 export function isOtherSectionPath(pathname: string): boolean {

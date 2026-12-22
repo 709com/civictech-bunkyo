@@ -10,6 +10,7 @@ import { JimuJigyoArchiveSection } from "@/components/top/jimu-jigyo-archive-sec
 import { JimuJigyoBanner } from "@/components/top/jimu-jigyo-banner";
 import { Hero } from "@/components/top/hero";
 import { NextUpdateNote } from "@/components/top/next-update-note";
+import { QuestionThemesBanner } from "@/components/top/question-themes-banner";
 import { siteConfig } from "@/config/site.config";
 import { getDifficultyLevel } from "@/features/bill-difficulty/server/loaders/get-difficulty-level";
 import { BillDisclaimer } from "@/features/bills/client/components/bill-detail/bill-disclaimer";
@@ -22,6 +23,7 @@ import { HomeChatClient } from "@/features/chat/client/components/home-chat-clie
 import { CurrentCouncilSession } from "@/features/council-sessions/client/components/current-council-session";
 import { getCurrentCouncilSession } from "@/features/council-sessions/server/loaders/get-current-council-session";
 import { getLatestSessionWithQuestions } from "@/features/general-questions/server/loaders/get-latest-session-with-questions";
+import { getQuestionThemes } from "@/features/general-questions/server/loaders/get-question-themes";
 import { PressConferenceArchiveSection } from "@/features/press-conferences/client/components/press-conference-archive-section";
 import { PressConferenceNoticeBanner } from "@/features/press-conferences/client/components/press-conference-notice-banner";
 import { getLatestPressConference } from "@/features/press-conferences/server/loaders/get-latest-press-conference";
@@ -39,6 +41,7 @@ export default async function Home() {
     latestPressConference,
     pressConferences,
     latestBudgetSession,
+    questionThemes,
   ] = await Promise.all([
     getCurrentCouncilSession(getJapanTime()),
     getDifficultyLevel(),
@@ -46,6 +49,7 @@ export default async function Home() {
     getLatestPressConference(),
     getPressConferences(),
     getLatestBudgetSession(),
+    getQuestionThemes(),
   ]);
 
   const toBillChatContext = (bill: BillWithContent) => {
@@ -83,6 +87,13 @@ export default async function Home() {
       {latestQuestionsSlug && (
         <Container className="pt-6">
           <GeneralQuestionsBanner sessionSlug={latestQuestionsSlug} />
+        </Container>
+      )}
+
+      {/* テーマ別の歩みバナー（公開中のテーマが1つも無ければ出さない） */}
+      {questionThemes.length > 0 && (
+        <Container className="pt-4">
+          <QuestionThemesBanner />
         </Container>
       )}
 

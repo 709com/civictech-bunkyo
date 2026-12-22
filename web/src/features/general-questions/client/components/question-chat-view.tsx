@@ -1,8 +1,13 @@
 "use client";
 
 import { MessageCircle, User } from "lucide-react";
+import Link from "next/link";
 import { useEffect } from "react";
-import type { GeneralQuestionTopic } from "../../shared/types";
+import type {
+  GeneralQuestionTopic,
+  QuestionFollowup,
+} from "../../shared/types";
+import { TopicFollowups } from "./topic-followups";
 
 /**
  * URL に #topic-N が付いている場合、その区切り位置へスクロールする。
@@ -67,9 +72,21 @@ function hasText(text: string | null | undefined): text is string {
 
 interface QuestionChatViewProps {
   topics: GeneralQuestionTopic[];
+  /**
+   * 論点ごとの「その後」の記録（キーは論点の位置）。
+   * 渡さなければ「その後の記録」の欄そのものを出さない。
+   * 渡したうえで記録の無い論点は「未確認」と出る。
+   */
+  followupsByTopic?: Record<number, QuestionFollowup[]>;
+  /** 論点ごとに付いているテーマ（キーは論点の位置）。無い論点には何も出さない */
+  themesByTopic?: Record<number, { slug: string; name: string }[]>;
 }
 
-export function QuestionChatView({ topics }: QuestionChatViewProps) {
+export function QuestionChatView({
+  topics,
+  followupsByTopic,
+  themesByTopic,
+}: QuestionChatViewProps) {
   useScrollToHashTopic();
   return (
     <div className="flex flex-col gap-8">
@@ -95,6 +112,23 @@ export function QuestionChatView({ topics }: QuestionChatViewProps) {
               role={topic.answerer_role}
               name={topic.answerer_name}
             />
+          )}
+          {(themesByTopic?.[i]?.length ?? 0) > 0 && (
+            <p className="flex flex-wrap items-center gap-2 text-xs text-mirai-text-secondary">
+              テーマ：
+              {themesByTopic?.[i]?.map((theme) => (
+                <Link
+                  key={theme.slug}
+                  href={`/themes/${theme.slug}`}
+                  className="rounded-full border border-border bg-card px-2 py-0.5 text-mirai-text hover:border-primary"
+                >
+                  {theme.name}
+                </Link>
+              ))}
+            </p>
+          )}
+          {followupsByTopic && (
+            <TopicFollowups followups={followupsByTopic[i] ?? []} />
           )}
         </div>
       ))}

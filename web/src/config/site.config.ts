@@ -136,5 +136,23 @@ export const siteConfig = {
      * 部品は web/src/features/general-questions/server/components/source-type-badge.tsx。
      */
     showSourceTypeBadge: false as boolean,
+    /**
+     * 一般質問の「その後」の記録（質問の追跡帳）を出すか（2026-12-10 運営者の判断：作る）。
+     * true のあいだは、各質問のページの論点ごとに「その後の記録」の欄が出て、
+     * 定例会ごとの一覧（/sessions/[会期]/followups）が開ける。記録の無い論点は「未確認」と出る。
+     * false にすると、欄も一覧も出ず、データベースも見に行かない
+     * （一覧のページは、存在しないページと同じ扱いになる）。
+     * 決まりは web/src/features/general-questions/shared/utils/followups.ts。
+     */
+    showQuestionFollowups: true as boolean,
+    /**
+     * 一般質問の「テーマ別の歩み」を出すか（2026-12-10 運営者の判断：作る）。
+     * true のあいだは、テーマの一覧（/themes）とテーマごとの年表（/themes/[名前]）が開け、
+     * 各質問のページの論点に、付いているテーマへのリンクが出る。
+     * 公開中のテーマが1つも無ければ、トップページの入口は出ない。
+     * false にすると、どれも出ず、データベースも見に行かない（ページは存在しない扱い）。
+     * 決まりは web/src/features/general-questions/shared/utils/themes.ts。
+     */
+    showQuestionThemes: true as boolean,
   },
 } as const;

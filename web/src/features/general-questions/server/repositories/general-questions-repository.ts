@@ -126,3 +126,28 @@ export async function findPublishedGeneralQuestionById(
     topics: Array.isArray(data.topics) ? data.topics : [],
   } as GeneralQuestion;
 }
+
+/**
+ * 公開中の一般質問を、ID で取り出す（テーマのページの年表に使う）。
+ * 下書きのものは返さない。
+ */
+export async function findPublishedGeneralQuestionsByIds(
+  ids: string[]
+): Promise<GeneralQuestion[]> {
+  if (ids.length === 0) return [];
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("general_questions")
+    .select(GENERAL_QUESTION_COLUMNS)
+    .in("id", ids)
+    .eq("publish_status", "published");
+
+  if (error) {
+    throw new Error(`Failed to fetch general questions: ${error.message}`);
+  }
+
+  return (data ?? []).map((row) => ({
+    ...row,
+    topics: Array.isArray(row.topics) ? row.topics : [],
+  })) as GeneralQuestion[];
+}
